@@ -83,7 +83,7 @@ Type them in the console, or set them in `DefaultEngine.ini` under `[SystemSetti
 | `r.LensTracer.MotionBlur` | 0 | 0: none, the default for now (motion blur is being optimized; its camera settings are hidden). 1: the lens tracer's own motion blur, from Shutter Speed, with the camera's rolling shutter. 2: Unreal's motion blur instead (part of the image can turn black). |
 | `r.LensTracer.SensorNoise` | 1 | 1: sensor noise on the cameras whose Sensor Noise is ticked. 0: never. 2: also on views traced through the default lens (`r.LensTracer.DefaultLens`). |
 | `r.LensTracer.AutoISO` | 1 | 1: Auto ISO where the camera's Auto ISO is ticked. 0: the noise always uses the ISO set. |
-| `r.LensTracer.DefaultLens` | 0 | 1: trace every perspective view without a lens tracing camera through the 24-48mm zoom, at 24 mm. A debug aid; a packaged game traces only if that lens is cooked with it. |
+| `r.LensTracer.DefaultLens` | 0 | 1: trace every perspective view without a lens tracing camera through the Zoom_24_48mm zoom, at 24 mm. A debug aid; a packaged game traces only if that lens is cooked with it. |
 | `r.LensTracer.Debug` | 0 | Debug views, below. |
 
 **Debug views** (`r.LensTracer.Debug`):
@@ -125,7 +125,7 @@ Chromatic aberration, when turned on, makes the lens about 2.5 times as costly (
 | Requirement | Value |
 | --- | --- |
 | Engine | Unreal Engine 5.8 |
-| Shader model | SM6 (the lens passes are only compiled for SM6) |
+| Shader model | SM6 (the lens passes are only compiled for SM6). Below it, for example with DirectX 11, the camera renders as a plain Cine Camera and the Output Log warns once |
 | Tested platform | Windows, DirectX 12: the editor, Movie Render Queue and packaged games (Development) |
 | Anti-aliasing | TSR or TAA recommended; the lens pass runs after them by default |
 | Engine plugins used | Cinematic Camera (built in) |

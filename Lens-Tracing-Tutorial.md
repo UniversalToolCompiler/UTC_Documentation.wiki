@@ -109,14 +109,14 @@ The primes come from expired patents, scaled to their focal length: the designer
 | Vintage_Fast_50mm | Ludwig Bertele's fast 50 for Zeiss Ikon, 1932 | f/1.5 | Pincushion, strong darkening towards the corners, stretched bokeh at the edges |
 | Vintage_Anastigmat_50mm | Paul Rudolph's anastigmat for Zeiss, 1902 | f/5.5 | Slow; a curved field: the corners focus nearer than the centre |
 | Vintage_Triplet_50mm | H. Dennis Taylor's triplet, 1896 | f/5.6 | Slow; dark, soft corners on full frame |
-| 24-48mm | Two-group wide zoom, Canon patent, 1979 | f/3.5 to f/5.0 | Barrel at 24 mm, slight pincushion at 47 mm |
-| Petzval_50-100mm | A Petzval zoom designed for the plugin | f/2.4 to f/3.3 | Swirl at every focal length; covers 16:9 DSLR, dark corners on 36 × 24 beyond about 80 mm |
+| Zoom_24_48mm | Two-group wide zoom, Canon patent, 1979 | f/3.5 to f/5.0 | Barrel at 24 mm, slight pincushion at 47 mm |
+| PetzvalZoom_50_100mm | A Petzval zoom designed for the plugin | f/2.4 to f/3.3 | Swirl at every focal length; covers 16:9 DSLR, dark corners on 36 × 24 beyond about 80 mm |
 
 **The lens sets the focal length.** **Current Focal Length**, in **Current Camera Settings**, greys out: it shows the framing focal length, breathing included. Every lens focuses by moving as a whole, as classic primes do, so they all breathe: Standard_50mm frames like a 51 mm at 2 m.
 
 **Carry a kit.** Add more slots to **Lens Data**; **Active Lens** says which one is mounted, counting from 0. To look at a lens before mounting it, double-click it in the Content Browser: the Lens Editor renders a test scene through it (Part 7).
 
-**Zooms.** Mount **24-48mm** or **Petzval_50-100mm** and a **Zoom Focal Length** row appears in **Lens Tracing > Focus**: set the focal length within the lens's range. The angle of view, distortion, vignetting and widest stop change as on the real lens. Like a kit zoom, the 24-48mm opens to f/3.5 at 24 mm but only f/5.0 at 47 mm: set wider, it stays at its widest, and in Manual metering the image darkens as you zoom in. Focus holds while you zoom.
+**Zooms.** Mount **Zoom_24_48mm** or **PetzvalZoom_50_100mm** and a **Zoom Focal Length** row appears in **Lens Tracing > Focus**: set the focal length within the lens's range. The angle of view, distortion, vignetting and widest stop change as on the real lens. Like a kit zoom, Zoom_24_48mm opens to f/3.5 at 24 mm but only f/5.0 at 47 mm: set wider, it stays at its widest, and in Manual metering the image darkens as you zoom in. Focus holds while you zoom.
 
 ![The Focus group with a zoom mounted: Zoom Focal Length](images/lens-tracing/21-zoom-focal-length.png)
 
@@ -241,7 +241,7 @@ Each row of **Surfaces** is one surface, **S1** nearest the scene, named as in t
 
 A zoom is a Lens Data whose moving gaps have **Zoom Thicknesses**: one value per zoom position, wide to tele, on every gap that moves, the last surface included when the back focus moves. **Zoom (mm)** then appears in the toolbar, and the summary gives the range. Between two positions the gaps change in straight lines.
 
-![The 24-48mm in the Lens Editor: Zoom (mm) in the toolbar, the range in the summary, the moving gap of S10 with its three Zoom Thicknesses](images/lens-tracing/22-zoom-lens-editor.png)
+![Zoom_24_48mm in the Lens Editor: Zoom (mm) in the toolbar, the range in the summary, the moving gap of S10 with its three Zoom Thicknesses](images/lens-tracing/22-zoom-lens-editor.png)
 
 ### When the editor warns
 
