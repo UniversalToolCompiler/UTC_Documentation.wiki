@@ -93,7 +93,7 @@ Untick **Bladed Iris** for a round iris at every stop.
 
 ## Part 5: The lens kit
 
-The kit holds ten primes and two zooms, each a real optical design with its own drawing: you pick one for its angle of view and its character, as from a lens case.
+The kit holds eleven primes and two zooms, each a real optical design with its own drawing: you pick one for its angle of view and its character, as from a lens case.
 
 The primes come from expired patents, scaled to their focal length: the designer's curvatures, spacings and glass, with the iris position and element sizes worked out where the patent left them out. All of them cover full frame.
 
@@ -103,6 +103,7 @@ The primes come from expired patents, scaled to their focal length: the designer
 | Wide_28mm | Retrofocus, Olympus patent, 1975 | f/2.8 | Moderate barrel, darker corners wide open |
 | Wide_35mm | Retrofocus, Nikon patent, 1988 | f/2 | Moderate barrel, cat's eyes in the corners at f/2 |
 | Standard_50mm | Double Gauss, Nikon patent, 1981 | f/1.4 | The everyday fast fifty: gentle barrel, cat's eyes towards the corners wide open |
+| Macro_55mm | Macro, Nikon patent, 1979 | f/2.8 | Almost no distortion; focuses down to life size (1:1) with **Manual Focus Distance** at about 10.8 cm, framing as a 108 mm lens. The real lens moves an inner group at close range, the plugin moves the whole lens: stop down for sharper corners at 1:1 |
 | Portrait_85mm | Medium telephoto, Asahi (Pentax) patent, 1983 | f/1.4 | Almost no distortion, big smooth bokeh, cat's eyes at the edges wide open |
 | Tele_180mm | Telephoto, Nikon patent, 1979 | f/2.8 | Slight pincushion, even corners, flattened perspective |
 | Tele_300mm | Telephoto with a fluorite element, Canon patent, 1975 | f/4 | Slight pincushion, very even corners |
@@ -271,6 +272,7 @@ Most surprises come from not looking through the lens tracing camera: check that
 | Grainy bokeh | Render grain, not sensor noise: raise the lens's **Max Rays Per Pixel**, or type `r.LensTracer.SampleDensity 2` in the console. Both render slower. |
 | The whole image is grainy | **Sensor Noise** is ticked in a scene lit with small values: untick it, or light with real-world values. |
 | The viewport is slow | Type `r.LensTracer.SampleDensity 0.5` while you work, and 1 for final frames. Colour fringes (`r.LensTracer.ChromaticAberration 1`) alone make the lens about 2.5 times slower. |
+| A rendered sequence shows only the top-left corner of the frame, the rest streaked | Sequencer's **Render** button used Unreal's legacy Movie Scene Capture: with any camera, it keeps only a corner when the frame is at least half as wide or as tall as your main screen. Render with **Movie Render Queue** instead: enable its plugin, then pick it in the menu next to the **Render** button. |
 | Glass, water or smoke is never in focus | The lens reads the depth of opaque surfaces only: tick **Output Depth and Velocity** in their material. |
 | A soft halo around a sharp object in front of a very soft background | A known limit: stop down a little. |
 | No lens flare | Reflections between the elements aren't traced yet, and Unreal's bloom, flares and vignette start off on the lens camera. Turn them back on in its **Post Process** if you want them. |

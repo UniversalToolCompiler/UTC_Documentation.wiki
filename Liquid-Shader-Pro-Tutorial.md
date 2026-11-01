@@ -78,12 +78,14 @@ The two Sensitivity rows are greyed out while **Sloshing** is on.
 
 ### Sloshing
 
-New in Pro, and on by default: the liquid surface tilts against the container's acceleration and swings back like a damped spring, at the natural frequency of the liquid in that container, with the waves on top. Only changes of speed make it slosh: a container moving at a steady speed stays level. It follows the container however it moves: physics, animation, Sequencer, or attached to another actor.
+New in Pro, and on by default: the liquid surface tilts against the container's acceleration and swings back like a damped spring, at the natural frequency of the liquid in that container, with the waves on top. Only changes of speed make it slosh: a container moving at a steady speed stays level. It follows the container however it moves: physics, animation, Sequencer, or attached to another actor. A container moved in steps, such as a gizmo drag in whole pixels or a low frame-rate animation, is read as the smooth move it stands for.
 
 * **Sloshing:** Turns the sloshing on. Off, you get the waves of the free version on a level surface.
 * **Slosh Frequency Scale:** Multiplies the slosh frequency found from the container's size and the liquid's depth. 1 is physical.
 * **Slosh Damping:** How fast the swinging dies out: about 0.01 for water, 0.05 for oil, 0.3 and more for syrup. From 1, the surface no longer swings back.
+* **Slosh Friction:** How much the liquid line sticks to the walls, as a height in cm (default 0.05). Small moves barely tilt the surface and every swing stops sooner. Raise it for a calmer liquid, lower it for longer swings, 0 turns it off. It sticks more in small containers.
 * **Slosh Intensity:** Multiplies the tilt caused by the movement. 1 is physical.
+* **Slosh Start Intensity:** Multiplies the slosh when the container starts moving or speeds up (default 0.25). Slowing down, stopping and rotating are not affected: the liquid sloshes when the container stops, the more the faster it stops. 1 is physical: use it for a container riding in a vehicle, where pulling away and cornering should tilt the liquid as much as braking.
 * **Max Slosh Angle:** The largest tilt of the surface, in degrees. The surface also stays under the top of the container.
 
 ### Advanced

@@ -40,7 +40,7 @@ The **Lens Tracing** section, from top to bottom: six dropdowns, each with its e
 | Focus (*Cine Camera*) | Focus Method, Manual Focus Distance (eyedropper) | The plane in focus. With no focus distance, the sensor stays at the lens's last Thickness (infinity for the included lenses). For Focus Method **Tracking**, the tracked actor is in **Current Camera Settings > Focus Settings**. |
 | | Zoom Focal Length | Zoom lenses only (the row shows while one is mounted): the focal length the zoom is set to, as marked on the lens, kept within its range; the box's slider spans that range. Keyframeable. Default 35 mm. |
 | | *Debug:* Draw Debug Focus Plane, Debug Focus Plane Color | Shows the plane in focus in the viewport. |
-| Exposure | Metering Mode (*Post Process*) | Unreal's exposure method. Manual makes ISO, aperture and shutter speed set the brightness. Tick to override. |
+| Exposure | Metering Mode (*Post Process*) | Unreal's exposure method. Manual makes ISO, aperture and shutter speed set the brightness. Auto Exposure Histogram and ticked on a new lens tracing camera: Unreal's default method, set by the camera. |
 | | Auto ISO | Ticked (default): with an automatic Metering Mode, the camera picks the ISO the brightness needs and shows it next to the box while you look through it; the sensor noise uses that ISO. Off, or with Manual metering: the ISO below. |
 | | ISO | Unreal's exposure (Manual metering) and the sensor's read noise. Greyed while Auto ISO picks the ISO. Keyframeable. Default 100. |
 | | Current Aperture (*Cine Camera*) | The f-number. Clamped to the lens's widest f-number (a zoom: its widest anywhere in the range; at each zoom setting the lens opens at most as wide as it can there). Keyframeable. |
