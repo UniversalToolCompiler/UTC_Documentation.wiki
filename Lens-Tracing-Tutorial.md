@@ -1,18 +1,20 @@
 > **For rendering first.** Lens Tracing traces the light of every pixel through the lens's glass, which costs much more GPU time than Unreal's own depth of field. For now it is meant for rendering, such as cinematics and stills, more than for games that must hold their frame rate. It will be optimized over time: the [roadmap](Lens-Tracing-Reference#roadmap), in the Reference page, lists the speed work planned.
 
+> **Trying the free Lite version?** It has its own page, [Lens Tracing Lite](Lens-Tracing-Lite): what it includes, and which of these steps apply to it.
+
 ## How this tutorial goes
 
-With Lens Tracing you don't dial in a blur: you mount a lens and set the camera, and the lens's own glass shapes the bokeh, the dark corners, the distortion and the swirl, as on set. The tutorial follows a shoot, from the first frame to a lens you make yourself:
+With Lens Tracing you don't dial in a blur. You mount a lens and set the camera, as on set. The lens's own glass then shapes the bokeh, the dark corners, the distortion and the swirl. The tutorial follows a shoot, from the first frame to a lens you make yourself:
 
 1. [**Your first shot**](#part-1-your-first-shot): place the camera, check its lens, focus.
 2. [**The camera body**](#part-2-the-camera-body): choose the sensor format.
-3. [**Exposure**](#part-3-exposure): the camera's own shutter speed and ISO, and grain.
+3. [**Exposure**](#part-3-exposure): the camera's own shutter speed and ISO, and sensor grain.
 4. [**Focus and bokeh**](#part-4-focus-and-bokeh): where focus is measured from, and the iris.
 5. [**The lens kit**](#part-5-the-lens-kit): what each lens brings to the image, and how to tame it.
 6. [**Shooting a sequence**](#part-6-shooting-a-sequence): focus pulls, iris pulls and zooms in Sequencer.
 7. [**Your own lens**](#part-7-your-own-lens): change a lens, build one, or import a real one from Optical Bench.
 
-Every setting and console variable, and the roadmap, are in the [Reference](Lens-Tracing-Reference).
+Two effects are still experimental and off by default: [colour fringes and the plugin's own motion blur](#experimental-features). Every setting and console variable, and the roadmap, are in the [Reference](Lens-Tracing-Reference).
 
 ## Part 1: Your first shot
 
@@ -59,17 +61,17 @@ The camera has its own **Shutter Speed** and **ISO**, with **Auto ISO**, next to
 
 ![The Exposure group](images/lens-tracing/07-step5-aperture.png)
 
-**Shutter Speed** is in 1/s: 60 means 1/60 s, and a 180° shutter at 24 fps is 48. It sets the grain, the motion blur (Part 6), and in Manual metering the brightness.
+**Shutter Speed** is in 1/s: 60 means 1/60 s, and a 180° shutter at 24 fps is 48. It sets the sensor grain, the motion blur, and in Manual metering the brightness.
 
 **Auto ISO**, ticked by default, shows the ISO the automatic exposure amounts to, next to the box, while you look through the camera. Untick it to set your own ISO for the grain.
 
 ![Auto ISO ticked, with the ISO the camera picked](images/lens-tracing/23-auto-iso.png)
 
-**Manual metering** (**Metering Mode** set to **Manual**): ISO, aperture and shutter set the brightness, as on your camera. Light the scene with real-world values and sunny 16 works under a 100 000 lux sun. **Current Aperture** is an f-stop, not a T-stop: the glass loses no light.
+**Manual metering** (**Metering Mode** set to **Manual**): ISO, aperture and shutter set the brightness, as on your camera. Light the scene with real-world values and sunny 16 works under a 100,000 lux sun. **Current Aperture** is an f-stop, not a T-stop: the glass loses no light.
 
-**Grain.** Tick **Sensor > Noise > Sensor Noise** for the noise of a real sensor, a 24-megapixel full-frame CMOS by default. Less light on the sensor, from a smaller stop, a faster shutter or a darker scene, means more grain at the ISO in use. It needs real-world light values: in a scene lit with small values, Auto ISO climbs high and the image turns very grainy.
+**Sensor grain.** Tick **Sensor > Noise > Sensor Noise** for the noise of a real sensor, a 24-megapixel full-frame CMOS by default. Less light on the sensor means more grain at the ISO in use: a smaller stop, a faster shutter or a darker scene all do it. The noise needs real-world light values. In a scene lit with small values, Auto ISO climbs high and the image turns very grainy.
 
-![The Noise dropdown with Sensor Noise ticked](images/lens-tracing/18-sensor-noise.png)
+![The Noise group with Sensor Noise ticked](images/lens-tracing/18-sensor-noise.png)
 
 ## Part 4: Focus and bokeh
 
@@ -93,9 +95,9 @@ Untick **Bladed Iris** for a round iris at every stop.
 
 ## Part 5: The lens kit
 
-The kit holds eleven primes and two zooms, each a real optical design with its own drawing: you pick one for its angle of view and its character, as from a lens case.
+The kit holds ten primes and two zooms, each a real optical design with its own drawing. You pick one for its angle of view and its character, as from a lens case.
 
-The primes come from expired patents, scaled to their focal length: the designer's curvatures, spacings and glass, with the iris position and element sizes worked out where the patent left them out. All of them cover full frame.
+The primes come from expired patents, scaled to their focal length. They keep the designer's curvatures, spacings and glass; the iris position and the element sizes were worked out where the patent left them out. All of them cover full frame.
 
 | Lens | Design | Widest stop | What you will see |
 | --- | --- | --- | --- |
@@ -103,7 +105,6 @@ The primes come from expired patents, scaled to their focal length: the designer
 | Wide_28mm | Retrofocus, Olympus patent, 1975 | f/2.8 | Moderate barrel, darker corners wide open |
 | Wide_35mm | Retrofocus, Nikon patent, 1988 | f/2 | Moderate barrel, cat's eyes in the corners at f/2 |
 | Standard_50mm | Double Gauss, Nikon patent, 1981 | f/1.4 | The everyday fast fifty: gentle barrel, cat's eyes towards the corners wide open |
-| Macro_55mm | Macro, Nikon patent, 1979 | f/2.8 | Almost no distortion; focuses down to life size (1:1) with **Manual Focus Distance** at about 10.8 cm, framing as a 108 mm lens. The real lens moves an inner group at close range, the plugin moves the whole lens: stop down for sharper corners at 1:1 |
 | Portrait_85mm | Medium telephoto, Asahi (Pentax) patent, 1983 | f/1.4 | Almost no distortion, big smooth bokeh, cat's eyes at the edges wide open |
 | Tele_180mm | Telephoto, Nikon patent, 1979 | f/2.8 | Slight pincushion, even corners, flattened perspective |
 | Tele_300mm | Telephoto with a fluorite element, Canon patent, 1975 | f/4 | Slight pincushion, very even corners |
@@ -117,7 +118,9 @@ The primes come from expired patents, scaled to their focal length: the designer
 
 **Carry a kit.** Add more slots to **Lens Data**; **Active Lens** says which one is mounted, counting from 0. To look at a lens before mounting it, double-click it in the Content Browser: the Lens Editor renders a test scene through it (Part 7).
 
-**Zooms.** Mount **Zoom_24_48mm** or **PetzvalZoom_50_100mm** and a **Zoom Focal Length** row appears in **Lens Tracing > Focus**: set the focal length within the lens's range. The angle of view, distortion, vignetting and widest stop change as on the real lens. Like a kit zoom, Zoom_24_48mm opens to f/3.5 at 24 mm but only f/5.0 at 47 mm: set wider, it stays at its widest, and in Manual metering the image darkens as you zoom in. Focus holds while you zoom.
+**Zooms.** Mount **Zoom_24_48mm** or **PetzvalZoom_50_100mm** and a **Zoom Focal Length** row appears in **Lens Tracing > Focus**. Set the focal length there, within the lens's range. The angle of view, distortion, vignetting and widest stop change as on the real lens, and focus holds while you zoom.
+
+Like a kit zoom, Zoom_24_48mm opens to f/3.5 at 24 mm but only to f/5.0 at 47 mm. With the aperture set wider than that, the lens stays at its widest stop, and in Manual metering the image darkens as you zoom in.
 
 ![The Focus group with a zoom mounted: Zoom Focal Length](images/lens-tracing/21-zoom-focal-length.png)
 
@@ -133,7 +136,7 @@ The primes come from expired patents, scaled to their focal length: the designer
 | Natural Vignetting | Even brightness out to the corners |
 | Field Curvature | One flat plane of focus: no swirl |
 
-**Colour fringes** (chromatic aberration) are off for now while they are being optimized. To see them, type `r.LensTracer.ChromaticAberration 1` in the console: blurred edges and highlights take colour fringes and the colours part towards the corners, as the lens's Abbe Numbers say, on every camera and in the Lens Editor's preview. The lens then renders about 2.5 times slower; `r.LensTracer.ChromaticAberration 0` turns them off again.
+**Colour fringes** (chromatic aberration) are experimental and off by default: see [Experimental features](#experimental-features).
 
 ## Part 6: Shooting a sequence
 
@@ -141,20 +144,21 @@ The plugin's settings key in Sequencer like the Cine Camera's own:
 
 - **Active Lens** changes lens on the frame, like a cut.
 - **Zoom Focal Length** zooms.
+- **Manual Focus Distance** pulls focus. The framing breathes with it, unless **Focus Breathing** is unticked.
 - **Current Aperture** pulls the iris. With Auto ISO the brightness holds while the depth of field changes; in Manual metering each stop changes the brightness.
 - **Shutter Speed**, **ISO**, **Blade Rotation** and the **Lens Effects** switches key too.
 
 In Blueprints, the same settings have **Set** nodes (Set Active Lens, Set Zoom Focal Length…).
 
-**Rendering.** **Movie Render Queue**, a **High Resolution Screenshot** through the camera and packaged games render through the lens, at any screen percentage. For its distortion the lens renders a small margin beyond the frame, which Movie Render Queue crops; three of its settings matter:
+**Rendering.** **Movie Render Queue**, a **High Resolution Screenshot** through the camera and packaged games render through the lens, at any screen percentage. For its distortion, the lens renders a small margin beyond the frame, and Movie Render Queue crops it. Three of its settings matter:
 
 - **Output Resolution:** use your sensor's aspect ratio, for instance 1620 × 1080 for a 3:2 sensor. Letterboxed in another ratio, the frame keeps the margin: about 2 % wider, with smeared edges. Keep one sensor shape per render: **Recommended Sensor** can change it with the lens.
 - **High Resolution** tiles: set **Camera > Overscan Percentage Override** to 10 %, or some frames come out larger and uncropped.
 - **Temporal Sample Count** above 1: change lens on a camera cut. On the frame where **Active Lens** changes, the samples mix both lenses.
 
-The samples also average the **Sensor Noise**: with 8 of them it comes out several times weaker than in the viewport. They smooth edges but not the bokeh's grain: for that, raise the lens's **Max Rays Per Pixel**.
+The samples also average the **Sensor Noise**: with 8 of them it comes out several times weaker than in the viewport. They smooth edges, but not the render grain of the bokeh. For that, raise the lens's **Max Rays Per Pixel**.
 
-**Motion blur** is off for now while it is being optimized, and Unreal's own motion blur stays off on the lens camera. To try the lens tracer's own, type `r.LensTracer.MotionBlur 1` in the console: it shows in Play and in Game View (**G**), its length set by **Shutter Speed**, and out-of-focus lights streak with their bokeh shape.
+**Motion blur.** Unreal's own motion blur is off on the lens tracing camera. The plugin's own is experimental and off by default: see [Experimental features](#experimental-features).
 
 ## Part 7: Your own lens
 
@@ -166,7 +170,7 @@ Every lens is written this way, however many elements it has: one row per surfac
 
 ### The Lens Editor
 
-The Lens Data asset:
+Double-click a Lens Data asset to open the Lens Editor:
 
 ![The Lens Editor on Standard_50mm: 1 toolbar, 2 drawing, 3 summary, 4 preview, 5 the Lens Data settings](images/lens-tracing/19-lens-editor.png)
 
@@ -174,7 +178,7 @@ The Lens Data asset:
 2. **Drawing.** The lens in cross-section, light from the left: elements **L1**, **L2**…, the **stop** (the iris), the entrance pupil and the sensor. A red cross marks a blocked ray. Hover a surface in the Details and the drawing outlines it.
 3. **Summary.** What you choose a lens by: focal length, widest stop, distance in focus, field of view, image circle, recommended sensor and distortion. Warnings show in orange at the top; **More details** adds the numbers a lens designer reads.
 4. **Preview.** A test scene rendered through the lens; click it to focus. **Debug view** swaps the final image for the **Blur radius**, the **Image circle** or the **Vignetting**.
-5. **Details.** The surfaces, then two lens-wide settings: **Scene IOR** (1 in air, 1.33 for a lens in water) and **Max Rays Per Pixel** (256: fewer renders faster, more gives smoother bokeh).
+5. **Details.** The surfaces, then two lens-wide settings. **Scene IOR** is 1 in air and 1.33 for a lens in water. **Max Rays Per Pixel** starts at 256: fewer renders faster, more gives smoother bokeh.
 
 ### What the rows do
 
@@ -198,7 +202,7 @@ Each row of **Surfaces** is one surface, **S1** nearest the scene, named as in t
 1. **Copy a kit lens into your project** and open the copy: the kit's own lenses stay as they are.
 2. **Darker corners, stronger cat's eyes:** lower the **Glass Edge Radius** of the front or the rear element a little at a time, and watch the preview or its **Vignetting** view. If an orange warning says axial rays never reach the sensor, the edge now cuts the middle of the beam too: the lens got slower.
 3. **A faster or slower lens:** change the stop's **Iris Radius (Wide Open)**; the summary gives the new widest stop. Open it past what the glass lets through and the same warning appears.
-4. **More colour fringes:** lower an **Abbe Number**. The fringes show once `r.LensTracer.ChromaticAberration 1` is typed in the console, in the preview and on every camera.
+4. **More colour fringes:** lower an **Abbe Number**. The fringes show once colour fringes are turned on (see [Experimental features](#experimental-features)).
 5. **Mount it** in a camera's **Lens Data**.
 
 ### Build one from scratch
@@ -240,7 +244,7 @@ Each row of **Surfaces** is one surface, **S1** nearest the scene, named as in t
 
 ### Make a zoom
 
-A zoom is a Lens Data whose moving gaps have **Zoom Thicknesses**: one value per zoom position, wide to tele, on every gap that moves, the last surface included when the back focus moves. **Zoom (mm)** then appears in the toolbar, and the summary gives the range. Between two positions the gaps change in straight lines.
+A zoom is a Lens Data whose moving gaps have **Zoom Thicknesses**. Give one value per zoom position, wide to tele, on every gap that moves. That includes the last surface when the back focus moves. **Zoom (mm)** then appears in the toolbar, and the summary gives the range. Between two positions the gaps change in straight lines.
 
 ![Zoom_24_48mm in the Lens Editor: Zoom (mm) in the toolbar, the range in the summary, the moving gap of S10 with its three Zoom Thicknesses](images/lens-tracing/22-zoom-lens-editor.png)
 
@@ -255,9 +259,21 @@ A zoom is a Lens Data whose moving gaps have **Zoom Thicknesses**: one value per
 | Focus distance … cannot be focused | The sensor would sit inside the lens: focus farther, or check the last Thickness |
 | No entrance pupil, or the sensor is on a pupil plane | The lens forms no image: check the stop and the radii around it |
 
+## Experimental features
+
+Two effects work but are still being optimized. They are off by default, and each is turned on from the console, for every camera at once.
+
+**Colour fringes** (chromatic aberration). Type `r.LensTracer.ChromaticAberration 1`. Blurred edges and highlights take colour fringes, and the colours part towards the corners. Their strength comes from each glass's **Abbe Number** (Part 7). They show on every camera and in the Lens Editor's preview. The lens then renders about 2.5 times slower; `r.LensTracer.ChromaticAberration 0` turns them off again.
+
+**Motion blur.** Type `r.LensTracer.MotionBlur 1`. It shows in Play and in Game View (**G**). **Shutter Speed** sets its length, and out-of-focus lights streak with their bokeh shape.
+
+Their cost and limits are in the [Reference](Lens-Tracing-Reference#experimental-features).
+
 ## Quick answers
 
 Most surprises come from not looking through the lens tracing camera: check that first.
+
+**The image**
 
 | Problem | Fix |
 | --- | --- |
@@ -265,17 +281,39 @@ Most surprises come from not looking through the lens tracing camera: check that
 | Everything is soft | A new camera is focused at 1 km: use the eyedropper on your subject. |
 | Black or dark corners | The sensor is larger than the lens's image circle: tick **Recommended Sensor**, choose a smaller format, or change lens. |
 | The framing is tighter than expected | Unreal's default sensor is Super 35: pick **16:9 DSLR** for full frame. |
+| A lens effect stays off although it is ticked | A console variable turns it off for every camera: type `r.LensTracer.Distortion 1`, or the same with `FieldCurvature`, `Rims` (Mechanical Vignetting), `Blades` (Bladed Iris) or `NaturalVignetting`. |
+| Glass, water or smoke is never in focus | The lens reads the depth of opaque surfaces only: tick **Output Depth and Velocity** in their material. |
+| No lens flare | Reflections between the elements aren't traced yet, and Unreal's bloom, flares and vignette start off on the lens tracing camera. Turn them back on in its **Post Process** if you want them. |
+
+**Exposure**
+
+| Problem | Fix |
+| --- | --- |
 | Shutter Speed or ISO doesn't change the brightness | That is Auto ISO at work: set **Metering Mode** to **Manual**. Still nothing: **Exposure > Advanced > Exposure Method** must be **Enabled**. |
-| The lens camera is a stop darker than Unreal's own | Its **Exposure Compensation** starts at 0, where Unreal's cameras add a stop. |
+| The lens tracing camera is a stop darker than Unreal's own | Its **Exposure Compensation** starts at 0, where Unreal's cameras add a stop. |
 | The aperture won't open further | That is the lens's widest stop. On a zoom it changes with the focal length. |
+
+**Bokeh and grain**
+
+| Problem | Fix |
+| --- | --- |
 | Bokeh stay round when I stop down | Check **Bladed Iris** and **Diaphragm Blade Count**. At the lens's widest stop, bokeh are always round. |
 | Grainy bokeh | Render grain, not sensor noise: raise the lens's **Max Rays Per Pixel**, or type `r.LensTracer.SampleDensity 2` in the console. Both render slower. |
 | The whole image is grainy | **Sensor Noise** is ticked in a scene lit with small values: untick it, or light with real-world values. |
-| The viewport is slow | Type `r.LensTracer.SampleDensity 0.5` while you work, and 1 for final frames. Colour fringes (`r.LensTracer.ChromaticAberration 1`) alone make the lens about 2.5 times slower. |
-| A rendered sequence shows only the top-left corner of the frame, the rest streaked | Sequencer's **Render** button used Unreal's legacy Movie Scene Capture: with any camera, it keeps only a corner when the frame is at least half as wide or as tall as your main screen. Render with **Movie Render Queue** instead: enable its plugin, then pick it in the menu next to the **Render** button. |
-| Glass, water or smoke is never in focus | The lens reads the depth of opaque surfaces only: tick **Output Depth and Velocity** in their material. |
 | A soft halo around a sharp object in front of a very soft background | A known limit: stop down a little. |
-| No lens flare | Reflections between the elements aren't traced yet, and Unreal's bloom, flares and vignette start off on the lens camera. Turn them back on in its **Post Process** if you want them. |
-| A lens effect stays off although it is ticked | A console variable turns it off for every camera: type `r.LensTracer.Distortion 1`, or the same with `FieldCurvature`, `Rims` (Mechanical Vignetting), `Blades` (Bladed Iris) or `NaturalVignetting`. |
+
+**Speed and rendering**
+
+| Problem | Fix |
+| --- | --- |
+| The viewport is slow | Type `r.LensTracer.SampleDensity 0.5` while you work, and 1 for final frames. Colour fringes, if you turned them on, make the lens about 2.5 times slower. |
+| A rendered sequence shows only the top-left corner of the frame, the rest streaked | Sequencer's **Render** button used Unreal's legacy Movie Scene Capture. Render with **Movie Render Queue** instead: see the note below. |
+
+**Your own lens**
+
+| Problem | Fix |
+| --- | --- |
 | An imported lens differs from the real one | Aspheres become spheres, and every lens focuses by moving as a whole: the import message says which applies. |
 | A lens I made looks wrong | Open it in the Lens Editor: the warnings and the red crosses say where. |
+
+**The legacy Render button.** With any camera, Unreal's legacy Movie Scene Capture keeps only a corner of the frame when the frame is at least half as wide or as tall as your main screen. To render with Movie Render Queue, enable its plugin, then pick it in the menu next to the **Render** button.

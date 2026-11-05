@@ -1,4 +1,5 @@
 - [Lens Tracing Tutorial](Lens-Tracing-Tutorial)
 - [Lens Tracing Reference](Lens-Tracing-Reference)
+- [Lens Tracing Lite](Lens-Tracing-Lite)
 - [Liquid Shader Pro Tutorial](Liquid-Shader-Pro-Tutorial)
 - [Shader Library Tutorial](Shader-Library-Tutorial)
